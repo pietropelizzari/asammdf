@@ -2633,6 +2633,8 @@ class MDF:
                                 channel_name_template.format(i, channel_name): _v for channel_name, _v in sigs.items()
                             }
 
+                            sigs = {used_names.get_unique_name(matlab_compatible(channel_name)): v for channel_name, v in sigs.items()}
+
                             mdict.update(sigs)
 
                         else:
